@@ -10,30 +10,38 @@
     <div class="container">
       <h1>PixBox Toolbox</h1>
 
-      <section class="tool">
-        <h2>图层随机位置</h2>
-        <label><input id="allowOverflow" type="checkbox"> 允许图层超出画布</label>
-        <div class="controls">
-          <button id="randomizeBtn">随机移动选中图层</button>
+      <section class="tool collapsed">
+        <div class="tool-header" role="button" tabindex="0" aria-expanded="false">
+          <h2>图层随机位置</h2>
         </div>
-        <p class="note">会把当前选中的每个图层随机移动到画布范围内（或允许超出）。</p>
+        <div class="tool-content">
+          <label><input id="allowOverflow" type="checkbox"> 允许图层超出画布</label>
+          <div class="controls">
+            <button id="randomizeBtn">随机移动选中图层</button>
+          </div>
+          <p class="note">会把当前选中的每个图层随机移动到画布范围内（或允许超出）。</p>
+        </div>
       </section>
 
-      <section class="tool">
-        <h2>图层大小批量修改</h2>
-        <div class="row">
-          <input id="sizeWidth" type="radio" name="sizeMode" value="width" checked>
-          <label for="sizeWidth">按宽度</label>
-          <input id="sizeHeight" type="radio" name="sizeMode" value="height">
-          <label for="sizeHeight">按高度</label>
+      <section class="tool collapsed">
+        <div class="tool-header" role="button" tabindex="0" aria-expanded="false">
+          <h2>图层大小批量修改</h2>
         </div>
-        <div class="row">
-          <input id="sizeValue" type="number" min="1" value="200"> <span>像素</span>
+        <div class="tool-content">
+          <div class="row">
+            <input id="sizeWidth" type="radio" name="sizeMode" value="width" checked>
+            <label for="sizeWidth">按宽度</label>
+            <input id="sizeHeight" type="radio" name="sizeMode" value="height">
+            <label for="sizeHeight">按高度</label>
+          </div>
+          <div class="row">
+            <input id="sizeValue" type="number" min="1" value="200"> <span>像素</span>
+          </div>
+          <div class="controls">
+            <button id="resizeBtn">批量修改大小（保持宽高比）</button>
+          </div>
+          <p class="note">会将选中图层缩放到指定宽度或高度，保留宽高比。</p>
         </div>
-        <div class="controls">
-          <button id="resizeBtn">批量修改大小（保持宽高比）</button>
-        </div>
-        <p class="note">会将选中图层缩放到指定宽度或高度，保留宽高比。</p>
       </section>
 
       <footer>Version 1.0 — PixBox</footer>

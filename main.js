@@ -39,4 +39,28 @@ window.addEventListener('DOMContentLoaded', ()=>{
       });
     });
   }catch(e){ console.warn('failed to attach label click fix', String(e)); }
+  // Initialize collapsible tool headers: toggle .collapsed and aria-expanded
+  try{
+    const headers = Array.from(document.querySelectorAll('.tool .tool-header'));
+    headers.forEach(h => {
+      const parent = h.parentElement;
+      const content = parent.querySelector('.tool-content');
+      const setExpanded = (expanded) => {
+        if(expanded){
+          parent.classList.remove('collapsed');
+          h.setAttribute('aria-expanded', 'true');
+          if(content) content.style.display = '';
+        }else{
+          parent.classList.add('collapsed');
+          h.setAttribute('aria-expanded', 'false');
+          if(content) content.style.display = 'none';
+        }
+      };
+      // Default: collapsed unless explicitly asked to be open via data-default-open
+      const wantOpen = parent.hasAttribute('data-default-open');
+      setExpanded(Boolean(wantOpen));
+      h.addEventListener('click', ()=> setExpanded(parent.classList.contains('collapsed')));
+      h.addEventListener('keydown', (ev)=>{ if(ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); setExpanded(parent.classList.contains('collapsed')); } });
+    });
+  }catch(e){ console.warn('failed to initialize collapsible headers', String(e)); }
 });
