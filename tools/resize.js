@@ -11,6 +11,14 @@ async function resizeSelectedLayers(mode, valuePx){
 
     const errors = [];
     const pick = v => (v && (v._value !== undefined ? v._value : v.value) !== undefined) ? Number(v._value !== undefined ? v._value : v.value) : undefined;
+
+    // Quick mode threshold: prefer DOM operations and avoid batchPlay when selection is large
+    const QUICK_THRESHOLD = 20;
+    const quickMode = layers.length > QUICK_THRESHOLD;
+    if(quickMode) console.log('resize: quickMode enabled (DOM-first) for large selection', { count: layers.length });
+
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+
     for(const layer of layers){
       try{
         // read bounds robustly (UnitValue or numeric)
@@ -26,49 +34,51 @@ async function resizeSelectedLayers(mode, valuePx){
         }catch(e){ /* ignore */ }
 
         if(!(Number.isFinite(left) && Number.isFinite(top) && Number.isFinite(right) && Number.isFinite(bottom))){
-          // fallback to batchPlay get
-          try{
-            const getResp = await photoshop.action.batchPlay([
-              { _obj: 'get', _target: [{ _ref: 'layer', _id: layer._id || layer.id }] }
-            ], {synchronousExecution: true});
-            const b = getResp && getResp[0] && getResp[0].bounds;
-            if(b){ left = pick(b.left); top = pick(b.top); right = pick(b.right); bottom = pick(b.bottom); }
-          }catch(e){ console.warn('failed to read bounds for resize', e); }
+          if(!quickMode){
+            try{
+              const getResp = await photoshop.action.batchPlay([
+                { _obj: 'get', _target: [{ _ref: 'layer', _id: layer._id || layer.id }] }
+              ], {synchronousExecution: true});
+              const b = getResp && getResp[0] && getResp[0].bounds;
+              if(b){ left = pick(b.left); top = pick(b.top); right = pick(b.right); bottom = pick(b.bottom); }
+            }catch(e){ console.warn('failed to read bounds for resize', e); }
+          }else{
+            // Skip layer in quick mode if bounds cannot be read from DOM
+            errors.push({layer: layer.name || layer.id, error: 'missing DOM bounds in quick mode'});
+            continue;
+          }
         }
 
         const lw = (Number.isFinite(right) && Number.isFinite(left)) ? right - left : NaN;
         const lh = (Number.isFinite(bottom) && Number.isFinite(top)) ? bottom - top : NaN;
-
         if(lw===0 || lh===0) continue;
 
-        // compute percent scale (Photoshop batchPlay expects percent values)
         const scalePercent = (mode === 'width') ? (valuePx / lw) * 100 : (valuePx / lh) * 100;
         if(!Number.isFinite(scalePercent) || scalePercent <= 0){
-          console.warn('computed scale invalid, skipping', { scalePercent, mode, valuePx, lw, lh });
           errors.push({layer: layer.name || layer.id, error: 'invalid scale', scalePercent});
           continue;
         }
 
-        // log per-layer computation
-        console.log('resize plan', { layer: layer.name || layer.id, lw, lh, scalePercent, mode });
-
-        // Prefer DOM API `layer.scale` (documented). Use batchPlay only as fallback.
-        let scaled = false;
-        try{
-          if(typeof layer.scale === 'function'){
-            console.log('attempting DOM layer.scale', { layer: layer.name || layer.id, scalePercent });
+        // Prefer DOM scale
+        let did = false;
+        if(typeof layer.scale === 'function'){
+          try{
             await layer.scale(scalePercent, scalePercent);
-            scaled = true;
-            console.log('DOM layer.scale succeeded', { layer: layer.name || layer.id });
+            did = true;
+          }catch(e){
+            console.warn('layer.scale failed, will fallback if allowed', layer.name || layer.id, String(e));
           }
-        }catch(domErr){
-          console.warn('DOM layer.scale failed', String(domErr));
         }
 
-        if(!scaled){
+        if(!did){
+          if(quickMode){
+            // avoid expensive batchPlay per-layer when in quick mode
+            errors.push({layer: layer.name || layer.id, error: 'skipped batchPlay in quick mode'});
+            continue;
+          }
+          // fallback to batchPlay for this layer
           try{
-            console.log('attempting batchPlay transform', { layer: layer.name || layer.id, scalePercent });
-            const resp = await photoshop.action.batchPlay([
+            await photoshop.action.batchPlay([
               {
                 _obj: 'transform',
                 _target: [{_ref: 'layer', _id: layer._id || layer.id}],
@@ -76,12 +86,14 @@ async function resizeSelectedLayers(mode, valuePx){
                 verticalScale: { _unit: 'percentUnit', _value: scalePercent }
               }
             ], {synchronousExecution: true});
-            console.log('batchPlay transform response', resp);
           }catch(bpErr){
             console.error('batchPlay transform failed', String(bpErr));
             errors.push({layer: layer.name || layer.id, error: String(bpErr)});
           }
         }
+
+        // yield occasionally to reduce jank on very large selections
+        if(quickMode && Math.random() < 0.02) await sleep(8);
 
       }catch(err){
         console.error('resize layer failed', err);
