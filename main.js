@@ -1,5 +1,5 @@
 const { moveSelectedLayersRandom } = require('./tools/randomize');
-const { resizeSelectedLayers } = require('./tools/resize');
+const { resizeSelectedLayers, randomizeResizeSelectedLayers } = require('./tools/resize');
 const { showAlert } = require('./tools/utils');
 
 function $(id){return document.getElementById(id)}
@@ -18,6 +18,16 @@ window.addEventListener('DOMContentLoaded', ()=>{
     const value = parseFloat($('sizeValue').value);
     try{
       await resizeSelectedLayers(mode, value);
+    }catch(e){ console.error(e); await showAlert('操作失败：'+(e && e.message ? e.message : e)); }
+  });
+
+  // random size button
+  $('randomSizeBtn').addEventListener('click', async ()=>{
+    const mode = document.querySelector('input[name=sizeMode]:checked').value;
+    const minV = parseFloat($('minSize').value);
+    const maxV = parseFloat($('maxSize').value);
+    try{
+      await randomizeResizeSelectedLayers(mode, minV, maxV);
     }catch(e){ console.error(e); await showAlert('操作失败：'+(e && e.message ? e.message : e)); }
   });
 

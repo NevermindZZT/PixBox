@@ -37,8 +37,13 @@
           <div class="row">
             <input id="sizeValue" type="number" min="1" value="200"> <span>像素</span>
           </div>
+          <div class="row">
+            <input id="minSize" type="number" min="1" value="50"> <span>最小(px)</span>
+            <input id="maxSize" type="number" min="1" value="500"> <span>最大(px)</span>
+          </div>
           <div class="controls">
             <button id="resizeBtn">批量修改大小（保持宽高比）</button>
+            <button id="randomSizeBtn">随机修改大小（范围）</button>
           </div>
           <p class="note">会将选中图层缩放到指定宽度或高度，保留宽高比。</p>
         </div>

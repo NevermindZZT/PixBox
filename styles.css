@@ -6,6 +6,9 @@ h1{font-size:16px;margin:0}
 .tool{padding:8px;border:1px solid rgba(255,255,255,0.08);border-radius:6px;background:rgba(255,255,255,0.02)}
 .controls{margin-top:8px}
 .row{display:flex;gap:8px;align-items:center;margin-top:6px}
+/* avoid horizontal overflow: allow wrapping and limit number input width */
+.row{flex-wrap:wrap}
+.row input[type="number"]{width:88px;min-width:64px}
 /* make form labels and radios easier to click in the panel */
 input[type="radio"], input[type="checkbox"]{cursor:pointer;margin-right:6px}
 label[for]{cursor:pointer;margin-right:10px}
