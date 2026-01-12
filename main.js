@@ -1,5 +1,6 @@
 const { moveSelectedLayersRandom } = require('./tools/randomize');
 const { resizeSelectedLayers, randomizeResizeSelectedLayers } = require('./tools/resize');
+const { rotateSelectedLayers, randomRotateSelectedLayers } = require('./tools/rotate');
 const { showAlert } = require('./tools/utils');
 
 function $(id){return document.getElementById(id)}
@@ -29,6 +30,17 @@ window.addEventListener('DOMContentLoaded', ()=>{
     try{
       await randomizeResizeSelectedLayers(mode, minV, maxV);
     }catch(e){ console.error(e); await showAlert('操作失败：'+(e && e.message ? e.message : e)); }
+  });
+
+  // rotate buttons
+  $('rotateBtn').addEventListener('click', async ()=>{
+    const angle = parseFloat($('rotateAngle').value);
+    try{ await rotateSelectedLayers(angle); }catch(e){ console.error(e); await showAlert('操作失败：'+(e && e.message ? e.message : e)); }
+  });
+  $('randomRotateBtn').addEventListener('click', async ()=>{
+    const minA = parseFloat($('rotateMin').value);
+    const maxA = parseFloat($('rotateMax').value);
+    try{ await randomRotateSelectedLayers(minA, maxA); }catch(e){ console.error(e); await showAlert('操作失败：'+(e && e.message ? e.message : e)); }
   });
 
   // Workaround: some UXP panels don't toggle radios via label click reliably.

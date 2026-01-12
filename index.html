@@ -1,57 +1,86 @@
 <!doctype html>
 <html>
-  <head>
-    <meta charset="utf-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'">
-    <title>PixBox Toolbox</title>
-    <link rel="stylesheet" href="styles.css">
-  </head>
-  <body>
-    <div class="container">
-      <h1>PixBox Toolbox</h1>
 
-      <section class="tool collapsed">
-        <div class="tool-header" role="button" tabindex="0" aria-expanded="false">
-          <h2>图层随机位置</h2>
-        </div>
-        <div class="tool-content">
-          <label><input id="allowOverflow" type="checkbox"> 允许图层超出画布</label>
-          <div class="controls">
-            <button id="randomizeBtn">随机移动选中图层</button>
-          </div>
-          <p class="note">会把当前选中的每个图层随机移动到画布范围内（或允许超出）。</p>
-        </div>
-      </section>
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'">
+  <title>PixBox Toolbox</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
 
-      <section class="tool collapsed">
-        <div class="tool-header" role="button" tabindex="0" aria-expanded="false">
-          <h2>图层大小批量修改</h2>
-        </div>
-        <div class="tool-content">
-          <div class="row">
-            <input id="sizeWidth" type="radio" name="sizeMode" value="width" checked>
-            <label for="sizeWidth">按宽度</label>
-            <input id="sizeHeight" type="radio" name="sizeMode" value="height">
-            <label for="sizeHeight">按高度</label>
-          </div>
-          <div class="row">
-            <input id="sizeValue" type="number" min="1" value="200"> <span>像素</span>
-          </div>
-          <div class="row">
-            <input id="minSize" type="number" min="1" value="50"> <span>最小(px)</span>
-            <input id="maxSize" type="number" min="1" value="500"> <span>最大(px)</span>
-          </div>
-          <div class="controls">
-            <button id="resizeBtn">批量修改大小（保持宽高比）</button>
-            <button id="randomSizeBtn">随机修改大小（范围）</button>
-          </div>
-          <p class="note">会将选中图层缩放到指定宽度或高度，保留宽高比。</p>
-        </div>
-      </section>
+<body>
+  <div class="container">
+    <h1>PixBox Toolbox</h1>
 
-      <footer>Version 1.0 — PixBox</footer>
-    </div>
+    <section class="tool collapsed">
+      <div class="tool-header" role="button" tabindex="0" aria-expanded="false">
+        <h2>图层随机位置</h2>
+      </div>
+      <div class="tool-content">
+        <label><input id="allowOverflow" type="checkbox"> 允许图层超出画布</label>
+        <div class="controls">
+          <button id="randomizeBtn">随机移动选中图层</button>
+        </div>
+        <p class="note">会把当前选中的每个图层随机移动到画布范围内（或允许超出）。</p>
+      </div>
+    </section>
 
-    <script src="main.js"></script>
-  </body>
-  </html>
+    <section class="tool collapsed">
+      <div class="tool-header" role="button" tabindex="0" aria-expanded="false">
+        <h2>图层大小批量修改</h2>
+      </div>
+      <div class="tool-content">
+        <div class="row">
+          <input id="sizeWidth" type="radio" name="sizeMode" value="width" checked>
+          <label for="sizeWidth">按宽度</label>
+          <input id="sizeHeight" type="radio" name="sizeMode" value="height">
+          <label for="sizeHeight">按高度</label>
+        </div>
+        <div class="row">
+          <input id="sizeValue" type="number" min="1" value="200"> <span>像素</span>
+        </div>
+        <div class="row">
+          <input id="minSize" type="number" min="1" value="50"> <span>最小(px)</span>
+          <input id="maxSize" type="number" min="1" value="500"> <span>最大(px)</span>
+        </div>
+        <div class="controls">
+          <button id="resizeBtn">批量修改大小（保持宽高比）</button>
+          <button id="randomSizeBtn">随机修改大小（范围）</button>
+        </div>
+        <p class="note">会将选中图层缩放到指定宽度或高度，保留宽高比。</p>
+      </div>
+    </section>
+
+    <section class="tool collapsed">
+      <div class="tool-header" role="button" tabindex="0" aria-expanded="false">
+        <h2>图层批量旋转</h2>
+      </div>
+      <div class="tool-content">
+        <div class="row">
+          <input id="rotateModeFixed" type="radio" name="rotateMode" value="fixed" checked>
+          <label for="rotateModeFixed">统一旋转角度</label>
+          <input id="rotateModeRandom" type="radio" name="rotateMode" value="random">
+          <label for="rotateModeRandom">随机角度</label>
+        </div>
+        <div class="row">
+          <input id="rotateAngle" type="number" value="90"> <span>度</span>
+        </div>
+        <div class="row">
+          <input id="rotateMin" type="number" value="-45"> <span>最小角度</span>
+          <input id="rotateMax" type="number" value="45"> <span>最大角度</span>
+        </div>
+        <div class="controls">
+          <button id="rotateBtn">应用统一旋转</button>
+          <button id="randomRotateBtn">按范围随机旋转</button>
+        </div>
+        <p class="note">支持每层单独随机角度或对所有选中图层统一旋转。角度以度为单位，正值顺时针。</p>
+      </div>
+    </section>
+
+    <footer>Version 1.0 — PixBox</footer>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+
+</html>
