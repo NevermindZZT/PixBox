@@ -51,9 +51,9 @@ async function arrangeLayers({ direction = 'horizontal', spacing = 20, align = '
     const centerY = (minTop + maxBottom)/2;
 
     if(direction === 'horizontal'){
-      // sort by left
-      infos.sort((a,b)=>a.left - b.left);
-      let curX = infos[0].left;
+      // preserve original layer order (infos built in layer iteration order)
+      // start from the leftmost bound to keep items within their combined bounds
+      let curX = minLeft;
       for(const info of infos){
         const targetLeft = curX;
         let targetTop;
@@ -75,9 +75,8 @@ async function arrangeLayers({ direction = 'horizontal', spacing = 20, align = '
         curX += info.w + spacing;
       }
     }else{
-      // vertical
-      infos.sort((a,b)=>a.top - b.top);
-      let curY = infos[0].top;
+      // vertical — preserve original layer order
+      let curY = minTop;
       for(const info of infos){
         const targetTop = curY;
         let targetLeft;
