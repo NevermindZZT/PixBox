@@ -1,7 +1,7 @@
 :root{font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial}
 html, body { height: 100%; }
-body{margin:8px;color:#eee;background:transparent}
-.container{display:block;max-height:100%;overflow:auto}
+body{margin:8px;color:#eee;background:transparent; display:flex; flex-direction:column}
+.container{display:block;flex:1 1 auto;width:100%;box-sizing:border-box;overflow:auto;min-height:0}
 .container > .tool{margin-bottom:12px}
 h1{font-size:16px;margin:0}
 .tool{padding:8px;border:1px solid rgba(255,255,255,0.08);border-radius:6px;background:rgba(255,255,255,0.02)}
