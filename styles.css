@@ -1,7 +1,8 @@
 :root{font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial}
 html, body { height: 100%; }
 body{margin:8px;color:#eee;background:transparent}
-.container{display:flex;flex-direction:column;gap:12px;max-height:100%;overflow:auto}
+.container{display:block;max-height:100%;overflow:auto}
+.container > .tool{margin-bottom:12px}
 h1{font-size:16px;margin:0}
 .tool{padding:8px;border:1px solid rgba(255,255,255,0.08);border-radius:6px;background:rgba(255,255,255,0.02)}
 .controls{margin-top:8px}
@@ -27,5 +28,5 @@ footer{font-size:11px;color:#aaa}
 .tool .tool-content{ margin-top:6px }
 .tool.collapsed .tool-content{ display:none }
 
-/* ensure large content scrolls inside panel */
-.tool-content{ max-height: 60vh; overflow:auto }
+/* tool content shouldn't independently scroll; let outer container handle scrolling */
+.tool-content{ max-height: none; overflow: visible }
