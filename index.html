@@ -77,6 +77,39 @@
       </div>
     </section>
 
+      <section class="tool collapsed">
+        <div class="tool-header" role="button" tabindex="0" aria-expanded="false">
+          <h2>图层对齐排列</h2>
+        </div>
+        <div class="tool-content">
+          <div class="row">
+            <label><input id="arrangeHorizontal" type="radio" name="arrangeDir" value="horizontal" checked>水平排列</label>
+            <label><input id="arrangeVertical" type="radio" name="arrangeDir" value="vertical">垂直排列</label>
+          </div>
+          <div class="row">
+            <input id="arrangeSpacing" type="number" min="0" value="20"> <span>间距(px)</span>
+          </div>
+
+          <div class="row">
+            <label for="alignSelectBtn">对齐方式</label>
+            <div class="custom-select" id="alignSelect">
+              <button id="alignSelectBtn" class="select-btn" aria-haspopup="listbox" aria-expanded="false">起始边对齐</button>
+              <ul id="alignSelectList" class="select-list" role="listbox" hidden>
+                <li role="option" data-value="start">起始边对齐</li>
+                <li role="option" data-value="center">中心对齐</li>
+                <li role="option" data-value="end">结束边对齐</li>
+              </ul>
+            </div>
+            <span class="note" style="margin-left:8px">水平排列时：起始=上边，结束=下边；垂直排列时：起始=左边，结束=右边</span>
+          </div>
+
+          <div class="controls">
+            <button id="arrangeBtn">应用排列</button>
+          </div>
+          <p class="note">对选中图层按指定方向与间距进行排列，并按选定对齐方式对齐。</p>
+        </div>
+      </section>
+
     <footer>Version 1.0 — PixBox</footer>
   </div>
 

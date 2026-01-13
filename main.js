@@ -1,6 +1,7 @@
 const { moveSelectedLayersRandom } = require('./tools/randomize');
 const { resizeSelectedLayers, randomizeResizeSelectedLayers } = require('./tools/resize');
 const { rotateSelectedLayers, randomRotateSelectedLayers } = require('./tools/rotate');
+const { arrangeLayers } = require('./tools/align');
 const { showAlert } = require('./tools/utils');
 
 function $(id){return document.getElementById(id)}
@@ -42,6 +43,51 @@ window.addEventListener('DOMContentLoaded', ()=>{
     const maxA = parseFloat($('rotateMax').value);
     try{ await randomRotateSelectedLayers(minA, maxA); }catch(e){ console.error(e); await showAlert('操作失败：'+(e && e.message ? e.message : e)); }
   });
+
+  // arrange/distribute button
+  $('arrangeBtn').addEventListener('click', async ()=>{
+    const dir = document.querySelector('input[name=arrangeDir]:checked').value;
+    const spacing = parseFloat($('arrangeSpacing').value);
+    const align = $('alignSelectBtn').dataset.value || 'start'; // 'start' | 'center' | 'end'
+    try{ await arrangeLayers({ direction: dir, spacing, align }); }catch(e){ console.error(e); await showAlert('操作失败：'+(e && e.message ? e.message : e)); }
+  });
+
+  // Custom align select wiring (replaces native select)
+  try{
+    const alignBtn = $('alignSelectBtn');
+    const alignList = $('alignSelectList');
+    if(alignBtn && alignList){
+      // initialize
+      const items = Array.from(alignList.querySelectorAll('li'));
+      items.forEach((li, idx) => {
+        li.setAttribute('role', 'option');
+        if(idx===0){ li.setAttribute('aria-selected', 'true'); alignBtn.dataset.value = li.getAttribute('data-value'); }
+        li.addEventListener('click', ()=>{
+          items.forEach(x=>x.removeAttribute('aria-selected'));
+          li.setAttribute('aria-selected','true');
+          const v = li.getAttribute('data-value');
+          alignBtn.dataset.value = v;
+          alignBtn.textContent = li.textContent;
+          alignList.hidden = true;
+          alignBtn.setAttribute('aria-expanded','false');
+        });
+      });
+
+      alignBtn.addEventListener('click', (ev)=>{
+        ev.stopPropagation();
+        const open = alignBtn.getAttribute('aria-expanded') === 'true';
+        if(open){ alignList.hidden = true; alignBtn.setAttribute('aria-expanded','false'); }
+        else { alignList.hidden = false; alignBtn.setAttribute('aria-expanded','true'); }
+      });
+
+      // close when clicking outside
+      document.addEventListener('click', (ev)=>{
+        if(!alignList.contains(ev.target) && ev.target !== alignBtn){ alignList.hidden = true; alignBtn.setAttribute('aria-expanded','false'); }
+      });
+      // close on Escape
+      document.addEventListener('keydown', (ev)=>{ if(ev.key === 'Escape'){ alignList.hidden = true; alignBtn.setAttribute('aria-expanded','false'); } });
+    }
+  }catch(e){ console.warn('failed to init custom align select', String(e)); }
 
   // Workaround: some UXP panels don't toggle radios via label click reliably.
   // Attach click handlers to labels with for= to programmatically toggle the input.
