@@ -12,11 +12,65 @@
     {
       "type": "panel",
       "id": "pixbox_panel",
-      "minimumSize": { "width": 300, "height": 200 },
-      "maximumSize": { "width": 2000, "height": 2000 },
-      "preferredDockedSize": { "width": 360, "height": 420 },
-      "preferredFloatingSize": { "width": 360, "height": 420 },
-      "label": { "default": "PixBox Toolbox" }
+      "minimumSize": {
+        "width": 300,
+        "height": 200
+      },
+      "maximumSize": {
+        "width": 2000,
+        "height": 2000
+      },
+      "preferredDockedSize": {
+        "width": 360,
+        "height": 420
+      },
+      "preferredFloatingSize": {
+        "width": 360,
+        "height": 420
+      },
+      "label": {
+        "default": "PixBox Toolbox"
+      },
+      "icons": [
+        {
+          "width": 48,
+          "height": 48,
+          "path": "icons/icon48.png",
+          "scale": [
+            1,
+            2
+          ],
+          "theme": [
+            "dark",
+            "darkest",
+            "lightest",
+            "light"
+          ],
+          "species": [
+            "generic"
+          ]
+        }
+      ]
+    }
+  ],
+  "icons": [
+    {
+      "width": 48,
+      "height": 48,
+      "path": "icons/icon48.png",
+      "scale": [
+        1,
+        2
+      ],
+      "theme": [
+        "dark",
+        "darkest",
+        "lightest",
+        "light"
+      ],
+      "species": [
+        "generic"
+      ]
     }
   ]
 }

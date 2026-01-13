@@ -20,11 +20,17 @@
 - `main.js` — 前端事件绑定与 UI 逻辑
 - `tools/` — 工具实现脚本：`randomize.js`、`resize.js`、`rotate.js`、`align.js`、`utils.js` 等
 
-## 安装与测试（UXP Developer Tool）
+## 调试（使用 UXP Developer Tool）
 
 1. 下载或克隆本仓库到本地。
 2. 打开 Adobe UXP Developer Tool，选择 `File` → `Add Plugin`，定位到本项目目录， 选择 `manifest.json`。
 3. 在 UXP 工具中运行/刷新插件，会在 Photoshop 的扩展面板中显示 `PixBox Toolbox`。
+
+## 安装
+
+1. 使用打包好的插件文件（`.ccx` 格式），通过 Adobe Creative Cloud 桌面应用安装。
+
+2. 或者将本项目目录复制到 Photoshop 插件目录下（比如 PS 2026 默认位于 `C:\Program Files\Adobe\Adobe Photoshop 2026\Plug-ins`），然后重启 Photoshop。之后在 `增效工具` 面板中找到 `PixBox Toolbox`。
 
 ## 使用说明（快速）
 
