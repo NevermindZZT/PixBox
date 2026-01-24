@@ -2,6 +2,7 @@ const { moveSelectedLayersRandom } = require('./tools/randomize');
 const { resizeSelectedLayers, randomizeResizeSelectedLayers } = require('./tools/resize');
 const { rotateSelectedLayers, randomRotateSelectedLayers } = require('./tools/rotate');
 const { arrangeLayers } = require('./tools/align');
+const { mosaicArrange } = require('./tools/mosaic');
 const { showAlert } = require('./tools/utils');
 
 function $(id){return document.getElementById(id)}
@@ -50,6 +51,17 @@ window.addEventListener('DOMContentLoaded', ()=>{
     const spacing = parseFloat($('arrangeSpacing').value);
     const align = $('alignSelectBtn').dataset.value || 'start'; // 'start' | 'center' | 'end'
     try{ await arrangeLayers({ direction: dir, spacing, align }); }catch(e){ console.error(e); await showAlert('操作失败：'+(e && e.message ? e.message : e)); }
+  });
+
+  // mosaic / big collage button
+  $('mosaicBtn').addEventListener('click', async ()=>{
+    try{
+      const dir = document.querySelector('input[name=mosaicDir]:checked').value;
+      const h = parseFloat($('mosaicHSpacing').value);
+      const v = parseFloat($('mosaicVSpacing').value);
+      const fill = !!$('mosaicFill').checked;
+      await mosaicArrange({ direction: dir, hSpacing: h, vSpacing: v, fillCanvas: fill });
+    }catch(e){ console.error(e); await showAlert('操作失败：'+(e && e.message ? e.message : e)); }
   });
 
   // Custom align select wiring (replaces native select)

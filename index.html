@@ -110,6 +110,29 @@
         </div>
       </section>
 
+    <section class="tool collapsed">
+      <div class="tool-header" role="button" tabindex="0" aria-expanded="false">
+        <h2>大拼图（拼贴）</h2>
+      </div>
+      <div class="tool-content">
+        <div class="row">
+          <label><input id="mosaicHorizontal" type="radio" name="mosaicDir" value="horizontal" checked>按行填充（水平优先）</label>
+          <label><input id="mosaicVertical" type="radio" name="mosaicDir" value="vertical">按列填充（垂直优先）</label>
+        </div>
+        <div class="row">
+          <label>水平间距： <input id="mosaicHSpacing" type="number" min="0" value="10"></label>
+          <label style="margin-left:12px">垂直间距： <input id="mosaicVSpacing" type="number" min="0" value="10"></label>
+        </div>
+        <div class="row">
+          <label><input id="mosaicFill" type="checkbox"> 铺满画布（允许最后一项部分超出画布）</label>
+        </div>
+        <div class="controls">
+          <button id="mosaicBtn">生成大拼图</button>
+        </div>
+        <p class="note">按选中图层顺序逐个放置，超过画布尺寸时换行/换列继续排列。</p>
+      </div>
+    </section>
+
     <footer>Version 1.0.0 — PixBox@Zander</footer>
   </div>
 
